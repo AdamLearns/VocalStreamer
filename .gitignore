@@ -1,2 +1,15 @@
 venv/
 password.txt
+.build/
+.swiftpm/
+.DS_Store
+.env
+.env.*
+*.xcuserstate
+xcuserdata/
+*.local.json
+*.log
+*.wav
+*.m4a
+*.mkv
+*.app/
