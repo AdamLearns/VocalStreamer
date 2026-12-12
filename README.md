@@ -4,6 +4,8 @@ VocalStreamer is a macOS menu bar app that gives Twitch viewers switchable close
 
 This was originally made by hand by Adam, but then he got frustrated with a bunch of decisions and had AI overhaul everything.
 
+[See the commit that overhauled VocalStreamer.](https://github.com/AdamLearns/VocalStreamer/commit/9747b446ae169e4ac325beb006d50d1bd49e35cd)
+
 ## Set up
 
 Use an Apple silicon Mac running macOS 26 or later, Xcode 26 with Swift 6.2, and OBS Studio with its built-in WebSocket 5 server. The app uses US English and the scene and input names listed below.
