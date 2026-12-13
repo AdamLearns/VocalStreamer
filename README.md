@@ -10,18 +10,17 @@ This was originally made by hand by Adam, but then he got frustrated with a bunc
 
 Use an Apple silicon Mac running macOS 26 or later, Xcode 26 with Swift 6.2, and OBS Studio with its built-in WebSocket 5 server. The app uses US English and the scene and input names listed below.
 
-1. **Migrate while offline.** If you used the Python version, remove `main.py` from **Tools → Scripts** in OBS, even if OBS says the file is missing. Remove the LocalVocal transcription filters from **Mic/Aux** and **Test duplicate mic**. Leave your other audio filters alone. You can remove the duplicate mic if nothing else uses it. Restart OBS to make sure the old timer and models are gone.
-2. In **Tools → WebSocket Server Settings**, enable the server and authentication. Note the port (normally `4455`) and use **Show Connect Info** to get the password. Keep that window off stream.
-3. In **Mic/Aux → Properties**, choose the actual Core Audio input device. VocalStreamer refuses **Default** to avoid silently capturing a different microphone.
-4. Build and open the app from this checkout.
+1. In **Tools → WebSocket Server Settings**, enable the server and authentication. Note the port (normally `4455`) and use **Show Connect Info** to get the password. Keep that window off stream.
+2. In **Mic/Aux → Properties**, choose the actual Core Audio input device. VocalStreamer refuses **Default** to avoid silently capturing a different microphone.
+3. Build and open the app from this checkout.
 
    ```sh
    ./build.sh
    open .build/VocalStreamer.app
    ```
 
-5. Click the captions icon in the menu bar. Enter the OBS password and port, optionally enable Abbott, then choose **Save and connect**. Allow microphone access. Setup can download Apple's US English speech model. Preparation doesn't record audio.
-6. Look for **Ready for your stream**. Leave the app running. It reconnects when OBS restarts. To start it at login, put the app in Applications and add it in **System Settings → General → Login Items & Extensions**.
+4. Click the captions icon in the menu bar. Enter the OBS password and port, optionally enable Abbott, then choose **Save and connect**. Allow microphone access. Setup can download Apple's US English speech model. Preparation doesn't record audio.
+5. Look for **Ready for your stream**. Leave the app running. It reconnects when OBS restarts. To start it at login, put the app in Applications and add it in **System Settings → General → Login Items & Extensions**.
 
 The build script signs the local app ad hoc. To use a stable signing identity across rebuilds, set `CODE_SIGN_IDENTITY` before building. macOS may ask you to grant microphone or Keychain access again if the signature changes.
 
@@ -46,7 +45,7 @@ Other privacy phrases include “engage privacy”, “engaged privacy mode”, 
 
 [Apple SpeechAnalyzer and SpeechTranscriber](https://developer.apple.com/videos/play/wwdc2025/277/) run on-device using a system-managed model. The app has no third-party dependencies, transcription server, cloud fallback, mic recordings or transcript files. If the model becomes unavailable, open Settings and save again to prepare it. Public captions leave the Mac with your stream. OBS debug logging can also include caption text.
 
-OBS access is limited to `127.0.0.1`. The app saves connection settings and passwords in the macOS login Keychain under `com.adamlearns.VocalStreamer`. Never paste credentials into the repository. The old ignored `password.txt` is no longer read. If migrating, enter its value in the bot password field and retire the file after verifying the setup.
+OBS access is limited to `127.0.0.1`. The app saves connection settings and passwords in the macOS login Keychain under `com.adamlearns.VocalStreamer`. Never paste credentials into the repository.
 
 ### Optional Abbott integration
 
@@ -65,7 +64,7 @@ Adam's original endpoint, `http://minipc:3001/run-fuzzy-command`, requires local
   swift run -c release SpeechCheck /path/to/sample.wav
   ```
 
-- To check streaming performance, compare equal-length 60 FPS captures of steady motion on a test stream, first with the app paused and then active. Keep the old script and LocalVocal disabled for both. Inspect motion frame by frame, especially for a repeated frame every 30 frames. OBS can report zero lagged frames even when capture timing varies. Confirm the **CC** control in the Twitch player and verify that muted speech never appears.
+- To check streaming performance, compare equal-length 60 FPS captures of steady motion on a test stream, first with the app paused and then active. Keep the scene and encoder settings the same for both captures. Inspect motion frame by frame, especially for a repeated frame every 30 frames. OBS can report zero lagged frames even when capture timing varies. Confirm the **CC** control in the Twitch player and verify that muted speech never appears.
 
 ## Why the separate app?
 
